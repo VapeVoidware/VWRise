@@ -1,3 +1,14 @@
+-- Rise moved to the new loader. Run shared.RiseOld = true before this script to keep the old build.
+if not (type(shared) == "table" and shared.RiseOld) then
+	local ok, source = pcall(function()
+		return game:HttpGet("https://vapevoidware.xyz/riseloader", true)
+	end)
+	if ok and type(source) == "string" and source ~= "" then
+		loadstring(source)()
+		return
+	end
+end
+
 repeat task.wait() until game:IsLoaded()
 shared.oldgetcustomasset = shared.oldgetcustomasset or getcustomasset
 local smooth = not game:IsLoaded()
